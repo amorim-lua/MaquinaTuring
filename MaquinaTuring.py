@@ -16,10 +16,10 @@ input = "BabcBdef"
 
 class MaquinaTuring: 
     def __init__(self, input, n):
-        self.state = '1'
+        self.state = '0'
         self.cabeca = 0
         self.instrucoes = {
-            ('0','L') : ('0', 'L', 'L', '0'), #fica na mesma posicao
+            ('0','L') : ('0', 'L', 'S', '0'), #fica na mesma posicao
             ('0','B') : ('0', 'B', ' ', '1'), #le B e escreve branco
             ('1','a') : ('1', 'a', 'R', '2'), #le a e vai p direita
             ('2','b') : ('2', 'b', 'R', '3'), #le b e vai p direita
@@ -27,8 +27,10 @@ class MaquinaTuring:
             ('4','B') : ('4', 'B', ' ', '5'), 
             ('5','d') : ('5', 'd', 'R', '6'), #le d e vai para a direita
             ('6','e') : ('6', 'e', 'R', '7'), #le e vai p direita
-            ('7','f') : ('7', 'f', 'f', '7')
+            ('7','f') : ('7', 'f', 'S', '7')
         }
             
         self.fita = ''.join(['-'] * n) #cria a fita, o simbilo - é um posicao vazia
         self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca:]
+
+
