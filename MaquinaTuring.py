@@ -30,4 +30,24 @@ class MaquinaTuring:
         self.fita = ''.join(['-'] * n) #cria a fita, o simbilo - é um posicao vazia
         self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca:]
 
-# 
+    def simular(self):
+        while(self.state, self.fita[self.cabeca]) in self.instrucoes or (self.state, '*') in self.instrucoes:
+            simbolo_atual = self.fita[self.cabeca]
+
+            if(self.state, simbolo_atual) in self.instrucoes:
+                chave = (self.state,simbolo_atual)
+            else:
+                chave = (self.state, '*')
+
+            est_origem, simb_orig, acao, proximo_estado = self.instrucoes[chave]
+            novo_simbolo = simbolo_atual if simb_orig == '*' else simb_orig
+
+            if acao == 'R':
+                movimento = 1
+            elif acao == 'L' and self.cabeca == 0:
+                movimento = 0
+            elif acao == 'L':
+                movimento = -1
+
+                
+
