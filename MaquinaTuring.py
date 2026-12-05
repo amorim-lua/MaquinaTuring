@@ -20,7 +20,11 @@ class MaquinaTuring:
             ('0','L') : ('0', '-', 'L', '0'), #fica na mesma posicao quando receber um branco e a instrução L
             ('0','B') : ('0', '-', 'R', '1'), #le um branco, recebe a instrucao R e avanca
             # aceitar qualquer caractere até achar um branco 
+            ('0','*') : ('0','*','R','2'),
+            ('1','-') : ('1','*','R','1'),
             # para aquando achar dois brancos seguidos
+            ('2','-') : ('2', '-', 'R', 'HALT'),
+            ('2','*') : ('2','*','R','1'),
         }
             
         self.fita = ''.join(['-'] * n) #cria a fita, o simbilo - é um posicao vazia
