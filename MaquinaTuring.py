@@ -10,7 +10,7 @@
 # ser executada, a posição do cabeçote e o estado da fita.
 
 n = 100000 #tamanho da fita
-# input = "BabcBdef"
+input = "abc def"
 
 class MaquinaTuring: 
     def __init__(self, input, n):
@@ -18,17 +18,17 @@ class MaquinaTuring:
         self.cabeca = 0
         self.instrucoes = {
             ('0','L') : ('0', '-', 'L', '0'), #fica na mesma posicao quando receber um branco e a instrução L
-            ('0','B') : ('0', '-', 'R', '1'), #le um branco, recebe a instrucao R e avanca
-            # aceitar qualquer caractere até achar um branco 
-            ('0','*') : ('0','*','R','2'),
-            ('1','-') : ('1','*','R','1'),
+            ('0','-') : ('0', '-', 'R', '1'), #le um branco, recebe a instrucao R e avanca
+            ('0','*') : ('0','*','R','2'), #le qualquer simbolo e avanca
+            ('1','*') : ('1','*','R','2'), # le qualquer simbolo e avanca
+            ('1','-') : ('1','*','R','1'), #le branco e procura outro caractere
             # para aquando achar dois brancos seguidos
-            ('2','-') : ('2', '-', 'R', 'HALT'),
+            ('2','-') : ('2', '-', 'R', 'FIM'),
             ('2','*') : ('2','*','R','1'),
         }
             
         self.fita = ''.join(['-'] * n) #cria a fita, o simbilo - é um posicao vazia
-        self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca:]
+        self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca: + len(input):]
 
     def simular(self):
         while(self.state, self.fita[self.cabeca]) in self.instrucoes or (self.state, '*') in self.instrucoes:
@@ -48,6 +48,18 @@ class MaquinaTuring:
                 movimento = 0
             elif acao == 'L':
                 movimento = -1
+
+            self.fita = self.fita[:self.cabeca] + novo_simbolo + self.fita[self.cabeca + 1:]
+
+            print(self.state, simbolo_atual, novo_simbolo, proximo_estado)
+
+            if self.state == proximo_estado and movimento == 0:
+                break
+            self.state = proximo_estado
+            self.cabeca += movimento
+
+mt = MaquinaTuring(input, n)
+mt.simular()
 
                 
 
