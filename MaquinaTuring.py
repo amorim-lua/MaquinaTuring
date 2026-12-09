@@ -18,12 +18,12 @@ class MaquinaTuring:
         self.cabeca = 0
         self.instrucoes = {
             ('0','L') : ('0', '-', 'L', '0'), #fica na mesma posicao quando receber um branco e a instrução L
-            ('0','-') : ('0', '-', 'R', '1'), #le um branco, recebe a instrucao R e avanca
+            ('0','-') : ('0', ' ', 'R', '1'), #le um branco, recebe a instrucao R e avanca
             ('0','*') : ('0','*','R','2'), #le qualquer simbolo e avanca
             ('1','*') : ('1','*','R','2'), # le qualquer simbolo e avanca
             ('1','-') : ('1','*','R','1'), #le branco e procura outro caractere
             # para aquando achar dois brancos seguidos
-            ('2','-') : ('2', '-', 'R', 'FIM'),
+            ('2','-') : ('2', ' ', 'R', 'FIM'),
             ('2','*') : ('2','*','R','1'),
         }
             
