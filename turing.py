@@ -26,7 +26,7 @@ class MaquinaTuring:
         }
             
         self.fita = ''.join([' '] * n) # cria a fita
-        self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca: + len(input):]
+        self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca + len(input):]
 
     def simular(self):
         while(self.state, self.fita[self.cabeca]) in self.instrucoes or (self.state, '*') in self.instrucoes:
