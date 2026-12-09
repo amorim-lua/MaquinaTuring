@@ -1,13 +1,11 @@
-# Luana Amorim - 552990
-# Opcao 2 - Implementar uma máquina de Turing com instrução quádrupla
+# Luana Amorim - 552990 - Opcao 2 - Implementar uma máquina de Turing com instrução quádrupla
 
 # infos: fita infinita de um dos lados, 
 # qi (estado) sJ (simbolo sendo lido) L (left ou right) ql (prox estado)
 
 # A máquina irá parar quando não houver o par “qi sj” no conjunto de instruções sendo
 # considerada a saída o que estiver na fita.
-# Implemente de forma a mostrar a execução passo a passo mostrando a instrução a
-# ser executada, a posição do cabeçote e o estado da fita.
+# Implemente de forma a mostrar a execução passo a passo mostrando a instrução a ser executada, a posição do cabeçote e o estado da fita.
 
 n = 100000 #tamanho da fita
 input = "abc def"
@@ -27,7 +25,7 @@ class MaquinaTuring:
             ('2','*') : ('2','*','R','1'),
         }
             
-        self.fita = ''.join(['-'] * n) #cria a fita, o simbilo - é um posicao vazia
+        self.fita = ''.join(['-'] * n) #cria a fita, o simbolo - é um posicao vazia
         self.fita = self.fita[:self.cabeca] + input + self.fita[self.cabeca: + len(input):]
 
     def simular(self):
@@ -60,6 +58,3 @@ class MaquinaTuring:
 
 mt = MaquinaTuring(input, n)
 mt.simular()
-
-                
-
