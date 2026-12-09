@@ -37,8 +37,7 @@ class MaquinaTuring:
             else:
                 chave = (self.state, '*')
 
-            est_origem, simb_orig, acao, proximo_estado = self.instrucoes[chave]
-            novo_simbolo = simbolo_atual if simb_orig == '*' else simb_orig
+            est_origem, _, acao, proximo_estado = self.instrucoes[chave]
 
             if acao == 'R':
                 movimento = 1
@@ -47,9 +46,7 @@ class MaquinaTuring:
             elif acao == 'L':
                 movimento = -1
 
-            self.fita = self.fita[:self.cabeca] + novo_simbolo + self.fita[self.cabeca + 1:]
-
-            print(self.state, novo_simbolo, acao, proximo_estado)
+            print(self.state, simbolo_atual, acao, proximo_estado)
 
             if self.state == proximo_estado and movimento == 0:
                 break
