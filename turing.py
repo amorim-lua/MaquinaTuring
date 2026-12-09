@@ -7,7 +7,7 @@
 # considerada a saída o que estiver na fita.
 # Implemente de forma a mostrar a execução passo a passo mostrando a instrução a ser executada, a posição do cabeçote e o estado da fita.
 
-n = 100000 #tamanho da fita
+n = 100000 #tamanho da fita0
 input = "abc def"
 
 class MaquinaTuring: 
@@ -49,7 +49,7 @@ class MaquinaTuring:
 
             self.fita = self.fita[:self.cabeca] + novo_simbolo + self.fita[self.cabeca + 1:]
 
-            print(self.state, simbolo_atual, novo_simbolo, proximo_estado)
+            print(self.state, novo_simbolo, acao, proximo_estado)
 
             if self.state == proximo_estado and movimento == 0:
                 break
