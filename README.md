@@ -7,3 +7,4 @@ Tive dificuldade para entender o que era pra fazer no trabalho, pois, inicialmen
   - https://www.youtube.com/watch?v=d3AgQydULWE
 
 Link para o vídeo: https://github.com/amorim-lua/MaquinaTuring/blob/main/trabalho_TC.mp4
+Link para o arquivo: https://github.com/amorim-lua/MaquinaTuring/blob/main/turing.py
